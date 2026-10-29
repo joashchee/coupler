@@ -59,7 +59,8 @@ use crate::paint::{seed, Colors as GameColors};
 use crate::painter::*;
 
 /// What the painter needs of an item.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, serde::Deserialize)]
+#[serde(default)]
 pub struct Thing {
     pub name: String,
     pub material: Option<String>,

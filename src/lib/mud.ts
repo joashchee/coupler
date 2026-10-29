@@ -1325,7 +1325,14 @@ export const pictureAgain = () => invoke<Scene | null>("picture_again");
 export const pictureForgetLooks = () => invoke<void>("picture_forget_looks");
 /** Coupler's painter's picture of a room, at a size in cells (src-tauri/src/painter.rs). */
 /** A race's or a class's portrait by Coupler's painter (src-tauri/src/portrait.rs). */
-export const portraitPaint = (kind: "race" | "class", name: string, columns: number, rows: number) => invoke<AnsiArt>("portrait_paint", { kind, name, columns, rows, colors: palette() });
+/** The Fight panel by Coupler's painter for two made-up fighters, for the Eyetest only (nothing is looked up). */
+export const fightTestPaint = (you: object, foe: object, youNow: object, foeNow: object, scene: Scene | null, style: PictureStyle, columns: number, frames: FightFrame[], small: boolean, colors: Palette = palette()) =>
+  invoke<AnsiArt[]>("fight_test_paint", { you, foe, youNow, foeNow, scene, style, columns, frames, small, colors });
+/** A made-up item's picture by Coupler's painter, for the Eyetest only (nothing is looked up). */
+export const itemPaint = (thing: object, colors: Palette = palette()) => invoke<{ art: AnsiArt; slot: string }>("item_paint", { thing, colors });
+/** A made-up creature's face by Coupler's painter, for the Eyetest only (nothing is looked up). */
+export const facePaint = (sitter: object, moment: { mood: string; hurt: number; effects: string[]; scene?: Scene }, size: "full" | "small", colors: Palette = palette()) => invoke<AnsiArt>("face_paint", { sitter, moment, size, colors });
+export const portraitPaint = (kind: "race" | "class", name: string, columns: number, rows: number, colors: Palette = palette()) => invoke<AnsiArt>("portrait_paint", { kind, name, columns, rows, colors });
 /** In the game's colors, or `colors` (gear → Eyetest compares each depth). */
 export const picturePaint = (scene: Scene, style: PictureStyle, columns: number, rows: number, again = 0, colors: Palette = palette()) =>
   invoke<AnsiArt>("picture_paint", { scene, style, columns, rows, again, colors });

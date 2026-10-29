@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.50.0 (2026-10-29)
+
 - **The gear menu branches** (2026-10-29): its twenty-odd items are under
   five headings (Screen and Look, Sound and Voice, Play, Records, Data
   and Updates; Developer in a dev build) that open in place, one at a
@@ -9,6 +11,58 @@
   play kept on top, so the menu rarely needs a scroll. Each heading is a
   button saying whether it is expanded (`GearGroup.tsx`); on the phone and
   tablet the groups a build has no items for aren't shown.
+- **Eyetest judges the figure on a place and the Fight panel** (2026-10-29):
+  **Picture → Creature face** has a **Place** (where it is seen, or any
+  terrain at a time of day, which sets the figure layer's lighting
+  against the engine's), and **Picture → Fight panel** sets
+  `fight_art.rs` beside the engine's `drawFight` for the 33 made-up
+  creatures as the foe against a made-up player: the wide layout (25 by
+  12 faces) or the phone's strip (16 by 8), in a room of any terrain and
+  time or none (the gradient), standing still, a big blow landing on the
+  foe or on you (the jolt and flash frame), or the foe sliding in
+  halfway. Each combination keeps its own verdict. Coupler's side is a
+  new `fight_test_paint` command (looks up and keeps nothing).
+  `scripts/painter-sync.sh` also copies `recipes/fight.js` (332 KB all
+  told) and `scripts/sprites-check.mjs` draws the Fight in both layouts,
+  with and without a room, with each blow and the slide, and checks the
+  reduced-motion switch (no slide, a flash alone). Dev builds only. That
+  is every picture the engine's kit lists for Coupler in Eyetest.
+- **Eyetest judges item pictures too** (2026-10-29): **Picture → Item
+  picture** sets `item_art.rs` beside the engine's `drawThing` for 63
+  made-up items (one of each kind, then described ones: a material, an
+  aura, where it is worn, a place), each with its own verdict, notes and
+  report line. Under Coupler's picture goes its slot, under the engine's
+  its own words. Coupler's side is a new `item_paint` command (a `Thing`
+  can now be read from JSON; it looks up and keeps nothing).
+  `scripts/painter-sync.sh` also copies `recipes/item-art.js`, and
+  `scripts/sprites-check.mjs` draws every kind of item and some
+  described ones. Dev builds only. Next for Eyetest: the figure on a
+  place and the Fight.
+- **Eyetest judges creature faces too** (2026-10-29): **Picture →
+  Creature face** sets `face.rs` beside the engine's `drawCreatureFace`
+  for 33 made-up creatures (a race for each head shape, then described
+  ones with a beard, halo, horns, worn things or a place), each in every
+  mood, hurt step and a choice of effects, at the full 25 by 12 face or
+  the small 16 by 8 (the engine draws its own small strokes too). A
+  verdict is kept for each creature, mood, hurt, effect and size, and the
+  report names them. Coupler's side is a new `face_paint` command and
+  `face::face_sized` (a `Sitter` can now be read from JSON); it looks up
+  and keeps nothing. `scripts/painter-sync.sh` also copies
+  `recipes/face.js` (art-sprites 1.13.0, 264 KB all told) and
+  `scripts/sprites-check.mjs` draws five creatures through every mood,
+  hurt step, look and both sizes. Dev builds only.
+- **Eyetest judges the creation portraits too** (2026-10-29): gear →
+  **Eyetest** has a **Picture** choice, Room (as before), Race portrait
+  or Class portrait, setting `portrait.rs` beside the engine's
+  `drawCreation` over every race (186) and class (49) the engine's tables
+  name, with the same verdict keys, tags, notes and report (a portrait
+  reads "race Elf" in the report). The engine draws portraits in the 16
+  only, and the pane says so. `scripts/painter-sync.sh` now copies
+  `recipes/portrait.js` too (art-sprites 1.13.0, 180 KB), and
+  `scripts/sprites-check.mjs` draws every race and class (and a name the
+  tables lack) twice and checks the colors. Dev builds only; nothing
+  else uses the engine's portraits yet. Next for Eyetest: item pictures, the
+  figure on a place and the Fight.
 - **Eyetest, and the Painter engine beside Coupler's painter** (2026-10-29):
   gear → **Eyetest** (dev builds only, like App Testing) draws a scene with
   Coupler's own painter (Rust) and the Painter engine (`art-sprites`

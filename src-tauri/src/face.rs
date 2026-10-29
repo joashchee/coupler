@@ -72,7 +72,8 @@ pub(crate) const PIXELS: (i32, i32) = (25, 24);
 pub const SMALL: (usize, usize) = (16, 8);
 
 /// The size a face is drawn at: never one scaled to the other.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub enum Size {
     /// The Bestiary's and The Fight panel's, `SIZE`.
     #[default]
@@ -92,7 +93,8 @@ impl Size {
 }
 
 /// What the painter needs of a creature.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(default)]
 pub struct Sitter {
     pub name: String,
     pub race: Option<String>,
@@ -1982,6 +1984,16 @@ pub fn face_in(sitter: &Sitter, moment: &Moment, colors: Colors) -> Art {
     canvas.art_in(colors)
 }
 
+/// A creature's face at `size`: the Bestiary's (`face_in`, on its place),
+/// or the small one on its own strokes, which stands on a clear canvas
+/// (`standing`). For the Eyetest's comparison with the Painter engine.
+pub fn face_sized(sitter: &Sitter, moment: &Moment, size: Size, colors: Colors) -> Art {
+    match size {
+        Size::Full => face_in(sitter, moment, colors),
+        Size::Small => standing(sitter, moment, size).art_in(colors),
+    }
+}
+
 /// A creature as it is now on a clear canvas of the face's `size`, with
 /// nothing behind it, to stand in a picture of its own (the Fight panel,
 /// `fight_art.rs`). Unlit: the picture it stands in lights it.
@@ -2704,6 +2716,15 @@ mod small {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn face_sized_draws_each_size_on_its_own() {
+        let sitter = sitter_named("an old dwarven smith");
+        let big = face_sized(&sitter, &Moment::default(), Size::Full, Colors::Sixteen);
+        let small = face_sized(&sitter, &Moment::default(), Size::Small, Colors::Sixteen);
+        assert_eq!((big.columns, big.rows), SIZE);
+        assert_eq!((small.columns, small.rows), SMALL);
+    }
+
     use super::*;
     use crate::ansi::Color;
 

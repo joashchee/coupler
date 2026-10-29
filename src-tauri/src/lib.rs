@@ -305,6 +305,14 @@ fn bestiary_face(app: AppHandle, key: String, moment: Option<face::Moment>, colo
     Ok(session.bestiary_sitter(&app, &key)?.map(|s| face::face_in(&s, &moment.unwrap_or_default(), colors.unwrap_or_default())))
 }
 
+/// A made-up creature's face by Coupler's painter at `size`, for the
+/// Eyetest's comparison with the Painter engine: nothing is looked up or
+/// kept.
+#[tauri::command]
+fn face_paint(sitter: face::Sitter, moment: Option<face::Moment>, size: Option<face::Size>, colors: Option<paint::Colors>) -> ansi_art::Art {
+    face::face_sized(&sitter, &moment.unwrap_or_default(), size.unwrap_or_default(), colors.unwrap_or_default())
+}
+
 /// The Fight panel's picture by Coupler's painter (fight_art.rs): the
 /// room, the player on the left and `foe` on the right, each as their
 /// moment has them, `columns` wide; once for each of `frames` (a blow's
@@ -316,6 +324,23 @@ fn fight_paint(app: AppHandle, foe: String, you_now: face::Moment, foe_now: face
     let (you, foe, scene) = session.fighters(&app, &foe)?;
     let size = if small.unwrap_or(false) { face::Size::Small } else { face::Size::Full };
     Ok(fight_art::frames(scene.as_ref(), style, &fight_art::Fighters { you: (&you, &you_now), foe: (&foe, &foe_now) }, columns, &frames.unwrap_or_default(), size, colors.unwrap_or_default()))
+}
+
+/// The Fight panel's picture by Coupler's painter for two made-up
+/// fighters, for the Eyetest's comparison with the Painter engine: the
+/// same as `fight_paint` but nothing is looked up or kept.
+#[tauri::command]
+#[allow(clippy::too_many_arguments)]
+fn fight_test_paint(you: face::Sitter, foe: face::Sitter, you_now: face::Moment, foe_now: face::Moment, scene: Option<paint::Scene>, style: paint::Style, columns: usize, frames: Option<Vec<fight_art::Frame>>, small: Option<bool>, colors: Option<paint::Colors>) -> Vec<ansi_art::Art> {
+    let size = if small.unwrap_or(false) { face::Size::Small } else { face::Size::Full };
+    fight_art::frames(scene.as_ref(), style, &fight_art::Fighters { you: (&you, &you_now), foe: (&foe, &foe_now) }, columns, &frames.unwrap_or_default(), size, colors.unwrap_or_default())
+}
+
+/// A made-up item's picture by Coupler's painter, for the Eyetest's
+/// comparison with the Painter engine: nothing is looked up or kept.
+#[tauri::command]
+fn item_paint(thing: item_art::Thing, colors: Option<paint::Colors>) -> item_art::Picture {
+    item_art::painted(&thing, colors.unwrap_or_default())
 }
 
 /// An item's picture by Coupler's painter (item_art.rs), from all that's
@@ -1168,6 +1193,9 @@ pub fn run() {
             picture_paint,
             portrait_paint,
             bestiary_face,
+            face_paint,
+            item_paint,
+            fight_test_paint,
             fight_paint,
             bestiary_item_art,
             assets_list,
