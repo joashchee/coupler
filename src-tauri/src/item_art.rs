@@ -58,8 +58,9 @@ use crate::figure::{self, CLEAR};
 use crate::paint::{seed, Colors as GameColors};
 use crate::painter::*;
 
-/// What the painter needs of an item.
-#[derive(Debug, Clone, Default, serde::Deserialize)]
+/// What the painter needs of an item. Serialized too: the Painter
+/// engine draws in the webview (lib/painting.ts) from these facts.
+#[derive(Debug, Clone, Default, serde::Deserialize, serde::Serialize)]
 #[serde(default)]
 pub struct Thing {
     pub name: String,

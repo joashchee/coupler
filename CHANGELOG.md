@@ -2,8 +2,36 @@
 
 ## Unreleased
 
-## 0.50.0 (2026-10-29)
-
+- **The Painter engine paints everything** (2026-10-29): gear → Pictures…
+  now defaults to **Painter engine** (it was "trying"), replacing Coupler's
+  painter (Rust) for the room picture, the creatures' faces and the items
+  in the Bestiary, the race and class portraits in character creation and
+  the Fight panel (its phone strip too), in the app, the web build and the
+  phone. Rust only says what is known (new commands `bestiary_sitter`,
+  `bestiary_thing`, `fight_matchup`, in both builds: the creature or item,
+  the player and the foe, their room); `lib/painting.ts` has the engine
+  draw it, in the webview. A kept "Coupler's painter" from before this (no
+  `v` in `coupler.pictures`) moves to the engine once; choosing Coupler's
+  painter afterwards sticks, and it draws everything again. If the engine
+  can't draw something, Coupler's painter does and a room's line says so
+  (it used to leave the picture out). Every engine picture is drawn with
+  `bgLimit` 16: the 8-background limit is a DOS file's and a page paints
+  any, so the 16 colors lose their shade glyphs and use more exact pairs
+  (rooms, measured over every terrain at day, dusk and night: 37 shade
+  glyphs to 0; 118 to 183 distinct color pairs; the faces, items and Fight
+  had a few, now none). **Colors:** with the game on 256 the room draws its
+  in-between tones as solid 256 colors, not dithers; with true color it
+  still shows the 256's drawing (the engine writes palette indexes). The
+  engine's faces, items, portraits and Fight are drawn in solid 16 colors
+  and have no blends left to deepen, so they look the same at every depth:
+  `deepArt` (`lib/sprites.ts`) would turn a blend into a 256 color or an
+  exact RGB, but giving them gradients in 256 and true color is the
+  `painter` repo's to draw (not done). Eyetest compares the engine at the
+  chosen depth. `scripts/sprites-check.mjs` also draws every terrain at
+  `bgLimit` 16, and the new `scripts/sprites-ts-check.mjs` runs
+  `lib/sprites.ts` itself (faces, items, portraits, the Fight's still,
+  blow and slide, wide and phone, at all three depths, and the depth
+  step on a blend).
 - **The gear menu branches** (2026-10-29): its twenty-odd items are under
   five headings (Screen and Look, Sound and Voice, Play, Records, Data
   and Updates; Developer in a dev build) that open in place, one at a

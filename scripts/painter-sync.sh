@@ -35,6 +35,6 @@ for (const f of seen) {
 }
 const { version } = JSON.parse(readFileSync(join(src, 'package.json'), 'utf8'));
 writeFileSync(join(dest, 'VERSION'), `${version}\n`);
-writeFileSync(join(dest, 'engine.js'), `// Written by scripts/painter-sync.sh: the engine's entry for Coupler.\nexport { drawVista, roomSeed, TERRAINS, TIMES, WEATHER_KINDS } from './recipes/vista.js';\nexport { drawCreation, RACE_NAMES, CLASS_NAMES } from './recipes/portrait.js';\nexport { drawCreatureFace, FACE_MOODS, FACE_LOOKS } from './recipes/face.js';\nexport { drawThing, THING_KINDS } from './recipes/item-art.js';\nexport { drawFight } from './recipes/fight.js';\nexport { toSpans } from './ansi.js';\nexport const VERSION = '${version}';\n`);
+writeFileSync(join(dest, 'engine.js'), `// Written by scripts/painter-sync.sh: the engine's entry for Coupler.\nexport { drawVista, roomSeed, TERRAINS, TIMES, WEATHER_KINDS } from './recipes/vista.js';\nexport { drawCreation, RACE_NAMES, CLASS_NAMES } from './recipes/portrait.js';\nexport { drawCreatureFace, FACE_MOODS, FACE_LOOKS } from './recipes/face.js';\nexport { drawThing, THING_KINDS } from './recipes/item-art.js';\nexport { drawFight } from './recipes/fight.js';\nexport { toSpans } from './ansi.js';\nexport { resolveTones } from './ansi-depth.js';\nexport { tone, NONE } from './cells.js';\nexport const VERSION = '${version}';\n`);
 console.log(`art-sprites ${version}: ${seen.size} modules`);
 JS

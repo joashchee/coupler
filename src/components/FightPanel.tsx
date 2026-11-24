@@ -41,6 +41,7 @@
  */
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import * as mud from "../lib/mud";
+import * as artists from "../lib/painting";
 import { usePalette } from "../lib/palette";
 import { bigBlow, BLOW_MS, blowFrames, clock, effectEntries, FLASH_GAP_MS, foeMoment, hurtWords, rangeWords, resultWords, SLIDE_MS, slideFrames, SMALL_FACE, yourMoment, type Bout } from "../lib/fight";
 import type { PictureSettings } from "../lib/pictures";
@@ -236,8 +237,8 @@ export function FightPanel({ bout, vitals, status, settings, scene, onSummary, s
   useEffect(() => {
     if (!painting || columns < 1) return;
     let stale = false;
-    mud
-      .fightPaint(foe, you, theirs, settings.style, columns, paintedFoe.current === foe ? [] : slideFrames(reducedMotion(), strip), strip)
+    artists
+      .fightPictures(foe, you, theirs, settings.style, columns, paintedFoe.current === foe ? [] : slideFrames(reducedMotion(), strip), strip)
       .then((painted) => {
         if (stale) return;
         paintedFoe.current = foe;
@@ -265,8 +266,8 @@ export function FightPanel({ bout, vitals, status, settings, scene, onSummary, s
     const frames = blowFrames(hitYou, hitFoe, flash, reducedMotion());
     if (frames.length === 0) return;
     if (flash) lastFlash.current = Date.now();
-    mud
-      .fightPaint(foe, you, theirs, settings.style, columns, frames, strip)
+    artists
+      .fightPictures(foe, you, theirs, settings.style, columns, frames, strip)
       .then((painted) => play(painted, BLOW_MS))
       .catch(() => undefined);
     // Only a change of health is a blow.

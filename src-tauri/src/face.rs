@@ -92,8 +92,9 @@ impl Size {
     }
 }
 
-/// What the painter needs of a creature.
-#[derive(Debug, Clone, Default, Deserialize)]
+/// What the painter needs of a creature. Serialized too: the Painter
+/// engine draws in the webview (lib/painting.ts) from these facts.
+#[derive(Debug, Clone, Default, Deserialize, serde::Serialize)]
 #[serde(default)]
 pub struct Sitter {
     pub name: String,

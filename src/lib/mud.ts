@@ -503,6 +503,12 @@ export const bestiaryMobs = (query: string) => invoke<MobRow[]>("bestiary_mobs",
 export const bestiaryMob = (key: string) => invoke<MobEntry | null>("bestiary_mob", { key });
 /** A creature's face by Coupler's painter (src-tauri/src/face.rs): 25 by 12 cells, 200 by 192. */
 export const bestiaryFace = (key: string) => invoke<AnsiArt | null>("bestiary_face", { key, colors: palette() });
+/** A creature as the Bestiary knows it, as the facts a picture is drawn from (src-tauri/src/face.rs `Sitter`); null if it isn't there. */
+export const bestiarySitter = (key: string) => invoke<Record<string, unknown> | null>("bestiary_sitter", { key });
+/** An item as the Bestiary knows it, as the facts a picture is drawn from (src-tauri/src/item_art.rs `Thing`); null if it isn't there. */
+export const bestiaryThing = (key: string) => invoke<Record<string, unknown> | null>("bestiary_thing", { key });
+/** The Fight's two fighters (the player by their race, the foe as the Bestiary knows it) and the room they're in. */
+export const fightMatchup = (foe: string) => invoke<{ you: Record<string, unknown>; foe: Record<string, unknown>; scene: Scene | null }>("fight_matchup", { foe });
 /** Where a fighter stands in a frame of The Fight's picture, in cells from its place (more is further right), and whether it flashes. */
 export interface FightPose {
   shift?: number;

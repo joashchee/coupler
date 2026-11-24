@@ -102,9 +102,12 @@ roadmap's phase 2.
     vision; focus goes somewhere sensible. A picture (the map) always
     has its facts in words beside it. New UI adds checklist items,
     tested with VoiceOver on.
-11. **All ART is Coupler's painter's first** (decided 2026-10-04). Every
+11. **All ART is Coupler's painter's first** (decided 2026-10-04; the
+    room picture is the Painter engine's since 2026-10-29). Every
     picture Coupler makes or shows on its own is drawn by default by its
-    ANSI painter (`painter.rs`, `portrait.rs`). Other sources
+    ANSI painter (`painter.rs`, `portrait.rs`; by default the Painter
+    engine's, `lib/sprites.ts`, `lib/painting.ts`, with Coupler's own as
+    the fallback). Other sources
     (CoffeeMUD's pictures, a brought model) are the player's choice in
     gear → Pictures…, never the default. New picture work starts in the
     painter.
@@ -233,8 +236,12 @@ on the desktop works in `src-web` too or joins `DESKTOP_ONLY`**
   (ansiapps' own, Apache-2.0, the `painter` repo: change it there and
   copy with `scripts/painter-sync.sh`, never only here; the script
   refuses a Painter not licensed Apache-2.0). Draws the room picture in
-  the webview when gear → Pictures… says so (Coupler's `painter.rs`
-  stays the default until it is judged by eye); gear → Eyetest
+  the webview, the default since 2026-10-29 for the rooms, creatures' faces,
+  items, race and class portraits and the Fight (`lib/painting.ts`: Rust
+  says what is known, the engine draws it; Coupler's `painter.rs`,
+  `face.rs`, `item_art.rs`, `portrait.rs`, `fight_art.rs` are the
+  fallback when the engine can't draw, and a choice in gear → Pictures…);
+  gear → Eyetest
   (`EyetestDialog.tsx`, dev builds) compares the two (rooms, the
   creation portraits, creature faces, items, the figure on a place and
   the Fight panel). Only the game's
@@ -425,7 +432,9 @@ assets for it.
   src-tauri/Cargo.toml`, `cargo clippy --manifest-path
   src-tauri/Cargo.toml --all-targets`, `npx tsc --noEmit`. When
   Neumetik MIDI changed, also `cargo test --manifest-path
-  src-tauri/vendor/neumetik-midi/Cargo.toml`. When a shared module or
+  src-tauri/vendor/neumetik-midi/Cargo.toml`. When the Painter engine's
+  copy or `lib/sprites.ts` changed, also `node scripts/sprites-check.mjs`
+  and `node scripts/sprites-ts-check.mjs`. When a shared module or
   `src-web/` changed, also `cargo test` and `cargo clippy --all-targets`
   in `src-web/`, and `npm run build:web` (runs `src-web/tests/core.mjs`).
 - **App Testing checklist** (dev-only, gear menu):

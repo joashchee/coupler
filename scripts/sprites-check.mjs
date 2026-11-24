@@ -33,6 +33,16 @@ for (const terrain of TERRAINS)
             }
           drawn++;
         }
+// lib/sprites.ts draws with bgLimit 16 (a page paints any background): it still draws every terrain at both depths, the same twice, in indexes the page can show, and it is never plainer for it.
+for (const terrain of TERRAINS)
+  for (const [colors, columns, rows] of [[16, 48, 12], [256, 80, 24]]) {
+    const p = { terrain, time: 'dusk', weather: 'rain', style: 'high', colors, columns, rows, seed: roomSeed('standard', 'Midgaard#3001', 0), bgLimit: 16 };
+    const a = draw(p);
+    assert.deepEqual(a, draw(p), `${terrain} bgLimit 16 draws the same twice`);
+    assert.ok(a.says.length > 0, `${terrain} bgLimit 16 has its words`);
+    for (const line of a.spans.lines) for (const r of line) for (const c of [r.fg, r.bg]) assert.ok(c === null || (Number.isInteger(c) && c >= 0 && c < colors), `${terrain} bgLimit 16: color ${c} is in the ${colors}`);
+    drawn++;
+  }
 // The size is clamped, and the picture says so by its own columns and rows.
 assert.deepEqual([draw({ columns: 400, rows: 99 }).spans.columns, draw({ columns: 400, rows: 99 }).spans.rows], [160, 45]);
 assert.deepEqual([draw({ columns: 2, rows: 1 }).spans.columns, draw({ columns: 2, rows: 1 }).spans.rows], [8, 4]);

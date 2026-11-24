@@ -68,6 +68,15 @@ pub struct Frame {
     pub foe: Pose,
 }
 
+/// Who is fighting and where, as facts for the Painter engine to draw
+/// (lib/painting.ts): the player, the foe, and the room they are in.
+#[derive(serde::Serialize)]
+pub struct Matchup {
+    pub you: face::Sitter,
+    pub foe: face::Sitter,
+    pub scene: Option<Scene>,
+}
+
 /// The picture, `columns` wide and a face of `size` tall, both standing
 /// still. Without a room (not yet known), a plain dark ground.
 #[cfg(test)]

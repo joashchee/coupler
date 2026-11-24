@@ -27,6 +27,7 @@ import * as creation from "../lib/creation";
 import * as creationArt from "../lib/creationArt";
 import * as earcons from "../lib/earcons";
 import * as mud from "../lib/mud";
+import * as painting from "../lib/painting";
 import { palette, usePalette } from "../lib/palette";
 import { spanColors, type CreationChoice, type CreationStats, type CreationStep, type Line } from "../lib/mud";
 import type { PortraitSource } from "../lib/pictures";
@@ -420,7 +421,7 @@ function paintedPortrait(kind: "race" | "class", name: string): Promise<mud.Ansi
   const k = `${kind}\n${creationArt.key(name)}\n${palette()}`;
   let art = painted.get(k);
   if (!art) {
-    art = mud.portraitPaint(kind, name, PORTRAIT_SIZE.columns, PORTRAIT_SIZE.rows).catch(() => null);
+    art = painting.creationPortrait(kind, name, PORTRAIT_SIZE.columns, PORTRAIT_SIZE.rows).catch(() => null);
     painted.set(k, art);
   }
   return art;

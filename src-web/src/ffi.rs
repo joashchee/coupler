@@ -283,6 +283,12 @@ fn call(input: &[u8]) -> Result<Value, String> {
             let face = app.bestiary_sitter(&s("key"))?.map(|sitter| crate::face::face_in(&sitter, &moment, colors));
             serde_json::to_value(face).map_err(|e| e.to_string())
         }
+        "bestiary_sitter" => serde_json::to_value(app.bestiary_sitter(&s("key"))?).map_err(|e| e.to_string()),
+        "bestiary_thing" => serde_json::to_value(app.bestiary_thing(&s("key"))?).map_err(|e| e.to_string()),
+        "fight_matchup" => {
+            let (you, foe, scene) = app.fighters(&s("foe"))?;
+            serde_json::to_value(crate::fight_art::Matchup { you, foe, scene }).map_err(|e| e.to_string())
+        }
         "fight_paint" => {
             let moment = |name: &str| -> Result<crate::face::Moment, String> { args.get(name).cloned().filter(|m| !m.is_null()).map(serde_json::from_value).transpose().map_err(|e| e.to_string()).map(Option::unwrap_or_default) };
             let (you_now, foe_now) = (moment("youNow")?, moment("foeNow")?);

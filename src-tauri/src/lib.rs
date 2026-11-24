@@ -305,6 +305,27 @@ fn bestiary_face(app: AppHandle, key: String, moment: Option<face::Moment>, colo
     Ok(session.bestiary_sitter(&app, &key)?.map(|s| face::face_in(&s, &moment.unwrap_or_default(), colors.unwrap_or_default())))
 }
 
+/// A creature as the Bestiary knows it, as facts for the Painter engine
+/// to draw its face (lib/painting.ts); None if it isn't there.
+#[tauri::command]
+fn bestiary_sitter(app: AppHandle, key: String, session: State<'_, Session>) -> Result<Option<face::Sitter>, String> {
+    session.bestiary_sitter(&app, &key)
+}
+
+/// An item as the Bestiary knows it, as facts for the Painter engine.
+#[tauri::command]
+fn bestiary_thing(app: AppHandle, key: String, session: State<'_, Session>) -> Result<Option<item_art::Thing>, String> {
+    session.bestiary_thing(&app, &key)
+}
+
+/// The Fight panel's two fighters and their room, as facts for the
+/// Painter engine.
+#[tauri::command]
+fn fight_matchup(app: AppHandle, foe: String, session: State<'_, Session>) -> Result<fight_art::Matchup, String> {
+    let (you, foe, scene) = session.fighters(&app, &foe)?;
+    Ok(fight_art::Matchup { you, foe, scene })
+}
+
 /// A made-up creature's face by Coupler's painter at `size`, for the
 /// Eyetest's comparison with the Painter engine: nothing is looked up or
 /// kept.
@@ -1193,6 +1214,9 @@ pub fn run() {
             picture_paint,
             portrait_paint,
             bestiary_face,
+            bestiary_sitter,
+            bestiary_thing,
+            fight_matchup,
             face_paint,
             item_paint,
             fight_test_paint,

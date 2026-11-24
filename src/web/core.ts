@@ -466,6 +466,9 @@ async function answer(x: Exports, cmd: string, args: Args): Promise<unknown> {
     case "bestiary_items":
     case "bestiary_item":
     case "bestiary_face":
+    case "bestiary_sitter":
+    case "bestiary_thing":
+    case "fight_matchup":
     case "fight_paint":
     case "bestiary_item_art":
     case "bestiary_auto_look":

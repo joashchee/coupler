@@ -1,13 +1,15 @@
 /**
  * The picture of the room the player is in, as wide as its box and
- * `rows` tall (or as tall as its box), painted by Rust
- * (src-tauri/src/painter.rs) in the game's palette, one 8 by 16 cell a
+ * `rows` tall (or as tall as its box), painted by the Painter engine
+ * (lib/sprites.ts) or, as its fallback, by Rust (src-tauri/src/painter.rs)
+ * in the game's palette, one 8 by 16 cell a
  * character in the IBM VGA font whatever the theme, as ANSI art is.
  *
  * The player's own ART trigger for the room (`scene.art`) wins over the
  * painting: an image fitted to the box, or ANSI art cut to it. With
- * gear → Pictures… "Painter engine" the webview draws it instead
- * (lib/sprites.ts), the same in the desktop, web and phone builds.
+ * gear → Pictures… "Painter engine" (the default) the webview draws it
+ * instead (lib/sprites.ts), the same in the desktop, web and phone
+ * builds, and Rust's painter draws it when the engine can't.
  *
  * Hidden from screen readers (rule 10): it says nothing the room's own
  * words don't, and it's never announced. A sighted player sees under it
@@ -89,10 +91,14 @@ export function RoomPicture({ scene, settings, rows }: RoomPictureProps) {
             setEngineFailed(false);
           })
           .catch(() => {
+            // Coupler's painter draws it instead, and the line says so.
             if (stale) return;
-            setArt(null);
             setEngineSays(null);
             setEngineFailed(true);
+            mud
+              .picturePaint(scene, settings.style, cells.columns, cells.rows, scene.look)
+              .then((painted) => !stale && setArt(painted))
+              .catch(() => !stale && setArt(null));
           });
       } else {
         setEngineFailed(false);
@@ -112,7 +118,7 @@ export function RoomPicture({ scene, settings, rows }: RoomPictureProps) {
     ? `${mud.assetTitle(scene.art)}, your picture for this room`
     : settings.engine === "sprites"
       ? engineFailed
-        ? `${sceneWords(scene)}: the Painter engine couldn't draw this room`
+        ? `${sceneWords(scene)}, by Coupler's painter: the Painter engine couldn't draw this room${scene.look > 0 ? `, look ${scene.look + 1}` : ""}`
         : `${engineSays ?? sceneWords(scene)} By the Painter engine${scene.look > 0 ? `, look ${scene.look + 1}` : ""}`
       : `${sceneWords(scene)}, by Coupler's painter${scene.look > 0 ? `, look ${scene.look + 1}` : ""}`;
 

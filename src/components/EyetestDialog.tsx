@@ -232,7 +232,7 @@ export function EyetestDialog({ open, onClose }: EyetestProps) {
         .then(({ art, slot }) => !stale && setRust({ art, says: slot, error: null }))
         .catch((e) => !stale && setRust({ art: null, says: "", error: String(e) }));
       if (engineAvailable) {
-        paintThing(thing)
+        paintThing(thing, depth)
           .then(({ art, says }) => !stale && setEngine({ art, says, error: null }))
           .catch((e) => !stale && setEngine({ art: null, says: "", error: String(e) }));
       } else {
@@ -257,7 +257,7 @@ export function EyetestDialog({ open, onClose }: EyetestProps) {
         .then((arts) => !stale && setRust({ art: arts[0], says: "", error: null }))
         .catch((e) => !stale && setRust({ art: null, says: "", error: String(e) }));
       if (engineAvailable) {
-        paintFight([YOU, YOU_NOW], [sitter, foeNow], fightLayout, FIGHT_COLUMNS, place, style, moment)
+        paintFight([YOU, YOU_NOW], [sitter, foeNow], fightLayout, FIGHT_COLUMNS, place, style, moment, depth)
           .then(({ art, says }) => !stale && setEngine({ art, says, error: null }))
           .catch((e) => !stale && setEngine({ art: null, says: "", error: String(e) }));
       } else {
@@ -277,7 +277,7 @@ export function EyetestDialog({ open, onClose }: EyetestProps) {
         .then((art) => !stale && setRust({ art, says: "", error: null }))
         .catch((e) => !stale && setRust({ art: null, says: "", error: String(e) }));
       if (engineAvailable) {
-        paintFace(sitter, now, faceSize, place)
+        paintFace(sitter, now, faceSize, place, depth)
           .then(({ art, says }) => !stale && setEngine({ art, says, error: null }))
           .catch((e) => !stale && setEngine({ art: null, says: "", error: String(e) }));
       } else {
@@ -294,7 +294,7 @@ export function EyetestDialog({ open, onClose }: EyetestProps) {
         .then((art) => !stale && setRust({ art, says: "", error: null }))
         .catch((e) => !stale && setRust({ art: null, says: "", error: String(e) }));
       if (engineAvailable) {
-        paintCreation(subject, who, columns, rows)
+        paintCreation(subject, who, columns, rows, depth)
           .then(({ art, says }) => !stale && setEngine({ art, says, error: null }))
           .catch((e) => !stale && setEngine({ art: null, says: "", error: String(e) }));
       } else {

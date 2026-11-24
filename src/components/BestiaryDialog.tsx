@@ -27,6 +27,7 @@ import { memo, useCallback, useEffect, useId, useState, type KeyboardEvent } fro
 import * as bestiary from "../lib/bestiary";
 import { loadDisplay } from "../lib/display";
 import * as mud from "../lib/mud";
+import * as painting from "../lib/painting";
 import { usePalette } from "../lib/palette";
 import { Dialog } from "./Dialog";
 
@@ -85,8 +86,8 @@ export const BestiaryDialog = memo(function BestiaryDialog({ open, onClose, onSt
     if (showing === null) return setEntry(null);
     const found =
       tab === "creatures"
-        ? Promise.all([mud.bestiaryMob(showing), mud.bestiaryFace(showing)]).then(([m, picture]) => m && { name: m.name, facts: bestiary.mobFacts(m), picture })
-        : Promise.all([mud.bestiaryItem(showing), mud.bestiaryItemArt(showing)]).then(([i, painted]) => i && { name: i.name, facts: bestiary.itemFacts(i, painted?.slot ?? null), picture: painted?.art ?? null });
+        ? Promise.all([mud.bestiaryMob(showing), painting.creatureFace(showing)]).then(([m, picture]) => m && { name: m.name, facts: bestiary.mobFacts(m), picture })
+        : Promise.all([mud.bestiaryItem(showing), painting.itemPicture(showing)]).then(([i, painted]) => i && { name: i.name, facts: bestiary.itemFacts(i, painted?.slot ?? null), picture: painted?.art ?? null });
     found.then(setEntry).catch((e) => onError(String(e)));
   }, [tab, showing, onError, palette]);
 

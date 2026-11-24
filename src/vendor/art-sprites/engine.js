@@ -5,4 +5,6 @@ export { drawCreatureFace, FACE_MOODS, FACE_LOOKS } from './recipes/face.js';
 export { drawThing, THING_KINDS } from './recipes/item-art.js';
 export { drawFight } from './recipes/fight.js';
 export { toSpans } from './ansi.js';
+export { resolveTones } from './ansi-depth.js';
+export { tone, NONE } from './cells.js';
 export const VERSION = '1.13.0';
