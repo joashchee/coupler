@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.51.0 (2026-11-24)
 
 - **The Painter engine paints everything** (2026-10-29): gear → Pictures…
   now defaults to **Painter engine** (it was "trying"), replacing Coupler's
@@ -32,6 +32,8 @@
   `lib/sprites.ts` itself (faces, items, portraits, the Fight's still,
   blow and slide, wide and phone, at all three depths, and the depth
   step on a blend).
+## 0.50.0 (2026-10-29)
+
 - **The gear menu branches** (2026-10-29): its twenty-odd items are under
   five headings (Screen and Look, Sound and Voice, Play, Records, Data
   and Updates; Developer in a dev build) that open in place, one at a
