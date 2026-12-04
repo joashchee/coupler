@@ -233,9 +233,8 @@ on the desktop works in `src-web` too or joins `DESKTOP_ONLY`**
   readers below; saves `maps/<world>.json`; walks routes one confirmed
   step at a time. `lib.rs`: the commands. `lib/mud.ts`: typed wrappers.
 - `src/vendor/art-sprites/`, `lib/sprites.ts`: **the Painter engine**
-  (ansiapps' own, Apache-2.0, `js/painter` in ansiapps' packages: change it there and
-  copy with `scripts/painter-sync.sh`, never only here; the script
-  refuses a Painter not licensed Apache-2.0). Draws the room picture in
+  (ansiapps' own, Apache-2.0 here; the copy stays at 1.13.0 and is not
+  refreshed, the maintainer, 2026-12-04; never edit it here). Draws the room picture in
   the webview, the default since 2026-10-29 for the rooms, creatures' faces,
   items, race and class portraits and the Fight (`lib/painting.ts`: Rust
   says what is known, the engine draws it; Coupler's `painter.rs`,

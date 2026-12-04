@@ -2,7 +2,7 @@
 
 ## 0.51.0 (2026-11-24)
 
-- The scripts that refresh the Neumetik MIDI and Painter copies take them from ansiapps' packages with its sync tool; the copies themselves are unchanged.
+- The script that refreshes the Neumetik MIDI copy takes it from ansiapps' packages with its sync tool. The Painter engine's copy stays at 1.13.0 and is no longer refreshed. Neither copy is changed.
 - **The Painter engine paints everything** (2026-10-29): gear → Pictures…
   now defaults to **Painter engine** (it was "trying"), replacing Coupler's
   painter (Rust) for the room picture, the creatures' faces and the items
