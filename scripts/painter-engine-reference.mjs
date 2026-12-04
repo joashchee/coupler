@@ -6,14 +6,14 @@
 // engine's words, its ANSI lint) and the kits report. Nothing here reads
 // what Coupler's Rust painter drew (`painter-data/reference/`).
 //
-//   node scripts/painter-engine-reference.mjs [--painter ../painter] [--to painter-data/engine]
+//   node scripts/painter-engine-reference.mjs [--painter ../ansiapps-packages/js/painter] [--to painter-data/engine]
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
-const { values } = parseArgs({ options: { painter: { type: 'string', default: '../painter' }, to: { type: 'string', default: 'painter-data/engine' } } });
+const { values } = parseArgs({ options: { painter: { type: 'string', default: '../ansiapps-packages/js/painter' }, to: { type: 'string', default: 'painter-data/engine' } } });
 const home = resolve(values.painter);
 const at = (f) => import(pathToFileURL(join(home, f)).href);
 const { draw, roomSeed, writeAnsi, lintAnsi, toSpans } = await at('index.js');

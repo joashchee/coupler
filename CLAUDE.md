@@ -233,7 +233,7 @@ on the desktop works in `src-web` too or joins `DESKTOP_ONLY`**
   readers below; saves `maps/<world>.json`; walks routes one confirmed
   step at a time. `lib.rs`: the commands. `lib/mud.ts`: typed wrappers.
 - `src/vendor/art-sprites/`, `lib/sprites.ts`: **the Painter engine**
-  (ansiapps' own, Apache-2.0, the `painter` repo: change it there and
+  (ansiapps' own, Apache-2.0, `js/painter` in ansiapps' packages: change it there and
   copy with `scripts/painter-sync.sh`, never only here; the script
   refuses a Painter not licensed Apache-2.0). Draws the room picture in
   the webview, the default since 2026-10-29 for the rooms, creatures' faces,
@@ -351,8 +351,8 @@ on the desktop works in `src-web` too or joins `DESKTOP_ONLY`**
   Desktop only (the web plays the mirror's renders).
 - `msp.rs`: MSP sounds cut from the text, played from the bank.
 - `vendor/neumetik-midi/`: **Neumetik MIDI**, ansiapps' synthesizer
-  (MIT, own `LICENSE`). **The original is `midi/` in the `neumetik`
-  repo: change it there and copy with `scripts/neumetik-sync.sh`,
+  (MIT, own `LICENSE`). **The original is `rust/midi` in ansiapps'
+  packages: change it there and copy with `scripts/neumetik-sync.sh`,
   never only here.** **No maker's trademark in any name a player sees**
   (patches, kits); `after` notes and comments may name them. Also
   `score.rs` and `tmf.rs` (the Text Music Format).
